@@ -14,6 +14,7 @@ export const BRAND_KEYWORDS: readonly string[] = ['Suede DNA'];
 export const ROUTE_KEYWORDS = {
   '/': [
     'guitar rig archive',
+    'guitar rig rundown',
     'guitar rigs',
     'guitarist gear',
     'guitar signal chains',

@@ -129,7 +129,7 @@ describe('SEO helpers', () => {
   });
 
   it('keeps the home page title free of em dashes across every surface', () => {
-    expect(homePageTitle()).toBe('Suede DNA: Guitar Rig Archive of Signal Chains');
+    expect(homePageTitle()).toBe('Guitar Rig Archive: Signal Chain Diagrams | Suede DNA');
     expect(homePageTitle()).not.toContain('\u2014');
     expect(homeJsonLd('https://dna.suedeai.ai', getStats()).name).toBe(homePageTitle());
   });

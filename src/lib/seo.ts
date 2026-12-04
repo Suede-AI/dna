@@ -112,11 +112,11 @@ export function artistArchiveContext(
 }
 
 export function homePageTitle(): string {
-  return 'Suede DNA: Guitar Rig Archive of Signal Chains';
+  return 'Guitar Rig Archive: Signal Chain Diagrams | Suede DNA';
 }
 
 export function homePageDescription(stats: { totalRigs: number; yearMin: number; yearMax: number }): string {
-  return `A compilation archive of guitarists' rigs and signal chains. ${stats.totalRigs.toLocaleString()} documented setups from ${stats.yearMin} to ${stats.yearMax}, indexed by year and player.`;
+  return `Guitar rig rundowns from ${stats.totalRigs.toLocaleString()} documented signal chain diagrams, ${stats.yearMin} to ${stats.yearMax}. Search famous guitarists' rigs, indexed by year and player.`;
 }
 
 /**
