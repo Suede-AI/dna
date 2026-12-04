@@ -90,6 +90,14 @@ export function Footer() {
           >
             suedeai.ai ↗
           </a>
+          <a
+            href="https://suedeai.ai/music"
+            className="text-[color:var(--color-mute-readable)] hover:text-[color:var(--color-signal)] block mt-1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Suede music sites and tools ↗
+          </a>
         </div>
       </div>
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { HomeHero } from '@/components/hero/HomeHero';
+import { HomeGuide } from '@/components/hero/HomeGuide';
 import { CompilationGrid } from '@/components/grid/CompilationGrid';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { getAllArtists, getAllRigs, getStats } from '@/lib/manifest';
@@ -36,6 +37,7 @@ export default function HomePage() {
     <main>
       <JsonLd data={homeJsonLd(SITE_URL, stats)} />
       <HomeHero />
+      <HomeGuide />
       <CompilationGrid artists={artists} rigs={rigs} />
     </main>
   );
