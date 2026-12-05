@@ -200,6 +200,15 @@ function BuiltInWestPalmBeach() {
               ['https://guitarhub.org/', 'Guitar Hub'],
               ['https://signal.suedeai.ai/', 'Suede Signal'],
               ['https://optimize.suedeai.ai/', 'Suede Scan: AI readiness'],
+              // Suede Agent Studio and its four product clusters (cross-site
+              // linking, 2026-12-05), then the Studio's clip and course sites.
+              ['https://suedeai.app/', 'Suede Agent Studio'],
+              ['https://suedeai.app/features#product-sites-find', 'Find customers'],
+              ['https://suedeai.app/features#product-sites-answer', 'Answer and book'],
+              ['https://suedeai.app/features#product-sites-sell', 'Sell and get paid'],
+              ['https://suedeai.app/features#product-sites-grow', 'Market and grow'],
+              ['https://social.suedeai.app/', 'Video clipping'],
+              ['https://courses.suedeai.app/', 'Online courses'],
             ].map(([href, label]) => (
               <li key={href}>
                 <a
