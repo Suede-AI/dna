@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { size } from '@/app/opengraph-image';
+import { getStats } from '@/lib/manifest';
 import { DNA_SOCIAL_IMAGE } from '@/lib/seo/social-metadata';
 
 const METADATA_PAGES = [
@@ -18,6 +20,25 @@ const METADATA_PAGES = [
 ] as const;
 
 describe('Suede DNA social metadata', () => {
+  it('describes the archive card on the static citation guide with the same figures as the image', () => {
+    const html = readFileSync(resolve(process.cwd(), 'public/ai-instructions.html'), 'utf8');
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const { totalRigs, totalArtists, yearMin, yearMax } = getStats();
+    const alt = `Suede DNA’s “Signal Chains, Archived” card lists ${totalRigs} rigs, ${totalArtists} artists and the years ${yearMin}–${yearMax}.`;
+    const image = 'https://dna.suedeai.ai/opengraph-image';
+    for (const [attribute, key, content] of [
+      ['property', 'og:image', image],
+      ['property', 'og:image:alt', alt],
+      ['property', 'og:image:width', String(size.width)],
+      ['property', 'og:image:height', String(size.height)],
+      ['name', 'twitter:image', image],
+      ['name', 'twitter:image:alt', alt],
+    ]) {
+      const tags = doc.querySelectorAll(`meta[${attribute}="${key}"]`);
+      expect(Array.from(tags, (tag) => tag.getAttribute('content')), key).toEqual([content]);
+    }
+  });
+
   it('defines a share card at the required dimensions', () => {
     expect(DNA_SOCIAL_IMAGE).toMatchObject({
       url: '/dna-social-card.webp',
