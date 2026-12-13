@@ -22,6 +22,11 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Artist names and source filenames can exceed a phone's grid column. */
+  main {
+    overflow-wrap: anywhere;
+  }
+
   ::selection {
     background: var(--color-signal);
     color: var(--color-ink-1);
