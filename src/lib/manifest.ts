@@ -7,6 +7,7 @@ export type Rig = {
   artistSlug: string;
   artistName: string;
   year: number;
+  yearOccurrence?: number;
   src: string;
   format: 'jpg' | 'png' | 'gif';
 };
@@ -60,13 +61,22 @@ function groupByArtist(source: Rig[]): Artist[] {
   return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 
-const rigs: Rig[] = (rigsManifest.rigs as Rig[])
-  .map((rig) => {
+function resolveRigs(source: Rig[]): Rig[] {
+  // Aliases can put multiple diagrams in one artist-year. Number them once in
+  // archive order so filters and featured selections keep the same links.
+  const occurrences = new Map<string, number>();
+  return source.map((rig) => {
     const slug = canonicalArtistSlug(rig.artistSlug);
-    return { ...rig, artistSlug: slug, artistName: resolvedName(slug) };
-  })
-  .sort((a, b) => a.artistName.localeCompare(b.artistName) || a.year - b.year);
+    const key = `${slug}:${rig.year}`;
+    const yearOccurrence = (occurrences.get(key) ?? 0) + 1;
+    occurrences.set(key, yearOccurrence);
+    const resolved = { ...rig, artistSlug: slug, artistName: resolvedName(slug) };
+    if (yearOccurrence > 1) resolved.yearOccurrence = yearOccurrence;
+    return resolved;
+  }).sort((a, b) => a.artistName.localeCompare(b.artistName) || a.year - b.year);
+}
 
+const rigs = resolveRigs(rigsManifest.rigs as Rig[]);
 const artists: Artist[] = groupByArtist(rigs);
 
 export function getAllRigs(): Rig[] {

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { RigImage } from '../media/RigImage';
 import type { Rig } from '@/lib/manifest';
+import { rigAnchor } from '@/lib/rig-navigation';
 
 export function HeroSpecimenDeck({ rigs }: { rigs: Rig[] }) {
   if (rigs.length === 0) return null;
@@ -10,7 +11,7 @@ export function HeroSpecimenDeck({ rigs }: { rigs: Rig[] }) {
       {rigs.map((rig, index) => (
         <Link
           key={rig.id}
-          href={`/${rig.artistSlug}#rig-${rig.year}`}
+          href={`/${rig.artistSlug}#${rigAnchor(rig)}`}
           className={`hero-specimen hero-specimen--${index === 0 ? 'lead' : 'support'} rig-interactive-card`}
         >
           <div className="hero-specimen__meta">

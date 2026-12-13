@@ -199,7 +199,7 @@ function BuiltInWestPalmBeach() {
               ['https://guitarchords.info/', 'Chords, scales, and tuner'],
               ['https://guitarhub.org/', 'Guitar Hub'],
               ['https://signal.suedeai.ai/', 'Suede Signal'],
-              ['https://optimize.suedeai.ai/', 'Suede Scan: AI readiness'],
+              ['https://suedeai.agency/audit', 'Free GEO audit'],
               // Suede Agent Studio and its four product clusters (cross-site
               // linking, 2026-12-05), then the Studio's clip and course sites.
               ['https://suedeai.app/', 'Suede Agent Studio'],
