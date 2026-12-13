@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { memo } from 'react';
 import { RigImage } from '../media/RigImage';
 import type { Rig } from '@/lib/manifest';
+import { rigAnchor } from '@/lib/rig-navigation';
 
 function RigCardComponent({ rig, index, stagger }: { rig: Rig; index: number; stagger?: number | null }) {
   const animationStyle =
@@ -10,7 +11,7 @@ function RigCardComponent({ rig, index, stagger }: { rig: Rig; index: number; st
       : undefined;
   return (
     <Link
-      href={`/${rig.artistSlug}#rig-${rig.year}`}
+      href={`/${rig.artistSlug}#${rigAnchor(rig)}`}
       className="group rig-card-visibility rig-interactive-card block hairline"
       style={{
         background: 'var(--color-ink-2)',

@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import type { Rig } from '@/lib/manifest';
+import { diagramSuffix } from '@/lib/rig-navigation';
 
 // The intrinsic size of an archive.org original is unknown at render time, so every
 // caller places this in a sized, positioned slot and passes that slot's proportions as
@@ -59,7 +60,7 @@ export function RigImage({
       {!loaded ? <div aria-hidden className="rig-image-shimmer absolute inset-0 bg-[color:var(--color-ink-2)]" /> : null}
       <Image
         src={rig.src}
-        alt={alt}
+        alt={alt + diagramSuffix(rig)}
         width={width}
         height={height}
         priority={priority}

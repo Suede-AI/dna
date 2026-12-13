@@ -5,6 +5,7 @@ import { Lightbox } from '../media/Lightbox';
 import { RigImage } from '../media/RigImage';
 import { useRevealOnScroll } from '@/hooks/useRevealOnScroll';
 import type { Rig } from '@/lib/manifest';
+import { diagramSuffix, rigAnchor } from '@/lib/rig-navigation';
 
 export function RigDetailCard({
   rig,
@@ -21,12 +22,13 @@ export function RigDetailCard({
 }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const reveal = useRevealOnScroll<HTMLElement>((index % 3) * 60);
+  const anchor = rigAnchor(rig);
 
   return (
     <article
       ref={reveal.ref}
-      id={`rig-${rig.year}`}
-      aria-labelledby={`rig-${rig.year}-heading`}
+      id={anchor}
+      aria-labelledby={`${anchor}-heading`}
       data-rig-index={index}
       className={`border-t hairline ${reveal.className}`}
       style={{ scrollMarginTop: 'calc(var(--header-h) + 1rem)', ...reveal.style }}
@@ -67,7 +69,7 @@ export function RigDetailCard({
               RIG {String(index + 1).padStart(3, '0')} / {String(rigs.length).padStart(3, '0')}
             </p>
             <h2
-              id={`rig-${rig.year}-heading`}
+              id={`${anchor}-heading`}
               className="font-[820] text-white mt-2"
               style={{
                 fontSize: 'var(--text-section)',
@@ -75,7 +77,7 @@ export function RigDetailCard({
                 letterSpacing: 'var(--tracking-tight)',
               }}
             >
-              {rig.artistName} — <time dateTime={String(rig.year)}>{rig.year}</time> Guitar Rig
+              {rig.artistName} — <time dateTime={String(rig.year)}>{rig.year}</time> Guitar Rig{diagramSuffix(rig)}
             </h2>
           </header>
           <dl className="mono-data hairline text-[color:var(--color-bone)]" style={{ borderRadius: 'var(--radius-card)' }}>
@@ -94,7 +96,7 @@ export function RigDetailCard({
                 href={rig.src}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`View source file for ${rig.artistName} ${rig.year} rig on archive.org (opens in new tab)`}
+                aria-label={`View source file for ${rig.artistName} ${rig.year} rig${diagramSuffix(rig)} on archive.org (opens in new tab)`}
                 className="underline-offset-4 hover:underline hover:text-[color:var(--color-signal)] break-all"
               >
                 archive.org/…/{rig.src.split('/').pop()}↗
@@ -124,7 +126,7 @@ export function RigDetailCard({
 function RigNavLink({ rig, label, direction }: { rig: Rig; label: string; direction: 'prev' | 'next' }) {
   return (
     <a
-      href={`#rig-${rig.year}`}
+      href={`#${rigAnchor(rig)}`}
       className="group hairline grid grid-cols-[4.5rem_1fr] items-center gap-3 p-2 text-[color:var(--color-bone)] hover:text-[color:var(--color-signal)]"
       style={{ borderRadius: 'var(--radius-card)' }}
     >

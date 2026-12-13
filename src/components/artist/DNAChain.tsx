@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { computeDNAChainLayout, computeDNAPath, DNAPath } from './DNAPath';
 import { RigImage } from '../media/RigImage';
 import type { Rig } from '@/lib/manifest';
+import { rigAnchor } from '@/lib/rig-navigation';
 
 const NODE_W = 180;
 const MIN_NODE_GAP = 56;
@@ -45,7 +46,7 @@ export function DNAChain({ rigs, artistName }: { rigs: Rig[]; artistName: string
     if (rigs.length < 2 || typeof IntersectionObserver === 'undefined') return;
 
     const sections = rigs
-      .map((rig) => document.getElementById(`rig-${rig.year}`))
+      .map((rig) => document.getElementById(rigAnchor(rig)))
       .filter((section): section is HTMLElement => Boolean(section));
 
     const observer = new IntersectionObserver(
@@ -121,7 +122,7 @@ export function DNAChain({ rigs, artistName }: { rigs: Rig[]; artistName: string
                 }}
               >
                 <a
-                  href={`#rig-${rig.year}`}
+                  href={`#${rigAnchor(rig)}`}
                   aria-current={activeIndex === i ? 'location' : undefined}
                   className={`group rig-interactive-card block hairline overflow-hidden focus-visible:outline-1 focus-visible:outline-[color:var(--color-signal)] ${
                     activeIndex === i ? 'dna-node-active' : ''
@@ -129,10 +130,10 @@ export function DNAChain({ rigs, artistName }: { rigs: Rig[]; artistName: string
                   style={{ borderRadius: 'var(--radius-card)', background: 'var(--color-ink-2)' }}
                   onClick={(event) => {
                     event.preventDefault();
-                    const target = document.getElementById(`rig-${rig.year}`);
+                    const target = document.getElementById(rigAnchor(rig));
                     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                     target?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
-                    history.replaceState(null, '', `#rig-${rig.year}`);
+                    history.replaceState(null, '', event.currentTarget.hash);
                   }}
                 >
                   <div className="relative aspect-[4/3] bg-[color:var(--color-ink-3)]">

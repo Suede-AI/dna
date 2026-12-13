@@ -202,9 +202,8 @@ export default function ArticlePage() {
           <p>
             Start by searching your business name in two or three AI assistants and writing down
             exactly how each one describes you. Every wrong detail points to a page or profile
-            that needs fixing. If you want to check your site’s AI readiness directly, run it
-            through{' '}
-            <SuedeLink href="https://optimize.suedeai.ai/">Suede Scan</SuedeLink>, then book the{' '}
+            that needs fixing. To see what answer engines can read on your site, run the{' '}
+            <SuedeLink href="https://suedeai.agency/audit">free GEO audit</SuedeLink>. Book the{' '}
             <SuedeLink href="https://suedeai.agency/assessment">Suede assessment</SuedeLink>{' '}
             for a full entity review with the team in West Palm Beach. You can read how Jason
             Colapietro approaches this work on{' '}
