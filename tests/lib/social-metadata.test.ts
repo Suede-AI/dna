@@ -39,6 +39,14 @@ describe('Suede DNA social metadata', () => {
     }
   });
 
+  it('links the static guide to the archive icon without a fallback request', () => {
+    const html = readFileSync(resolve(process.cwd(), 'public/ai-instructions.html'), 'utf8');
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const icons = doc.head.querySelectorAll('link[rel="icon"][type="image/svg+xml"]');
+    expect(Array.from(icons, (icon) => icon.getAttribute('href'))).toEqual(['/favicon.svg']);
+    expect(readFileSync(resolve(process.cwd(), 'public/favicon.svg'), 'utf8')).toContain('<svg');
+  });
+
   it('defines a share card at the required dimensions', () => {
     expect(DNA_SOCIAL_IMAGE).toMatchObject({
       url: '/dna-social-card.webp',
