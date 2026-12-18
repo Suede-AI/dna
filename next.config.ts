@@ -31,6 +31,11 @@ const nextConfig: NextConfig = {
       statusCode: 301,
     }));
   },
+  // /agents.md is a route handler (src/app/agents.md/route.ts). Paths are case-sensitive,
+  // and a second AGENTS.md route folder cannot coexist with it on a case-insensitive disk.
+  async rewrites() {
+    return [{ source: '/AGENTS.md', destination: '/agents.md' }];
+  },
   async headers() {
     return [
       {
