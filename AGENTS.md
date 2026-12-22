@@ -81,8 +81,15 @@ Labs" are current names, never "formerly" or "previously" (owner,
 2026-12-21). In public copy they appear only as the Organization's schema
 `alternateName`, exactly `["Suede AI","Suede Labs"]`, the one name line
 "Suede is also known as Suede AI and Suede Labs." in llms.txt and
-`public/ai-instructions.html`, and records of other people's words (a press
-headline, a search query). Never write "Suede AI SEO"; the practice is
+`public/ai-instructions.html`, records of other people's words (a press
+headline, a search query), and rule 2 (owner, 2026-12-21): "Suede AI" in
+page titles, the first FAQ and repeated lines such as footers, always with
+Suede first and in one of two exact forms, the label form "Suede (Suede AI)"
+for titles and short credits or the sentence form "Suede (also known as
+Suede AI)" where Suede is the subject of a sentence. Here the footer heading
+reads "Built by Suede (Suede AI) in West Palm Beach, Florida" (uppercased by
+`.mono-label`); the home title is product-named ("Suede DNA") and the home
+page has no FAQ. Never write "Suede AI SEO"; the practice is
 "Suede SEO". Domains, URLs and the `Suede-AI` GitHub org are unchanged.
 `tests/lib/brand-name.test.ts` fails any other use in `src/` or `public/`.
 This is the one standing exception to hard rule 9: brand-name fixes may

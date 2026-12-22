@@ -166,7 +166,7 @@ function BuiltInWestPalmBeach() {
       <div className="mx-auto max-w-[1600px] px-6 py-10 grid gap-8 lg:grid-cols-[2fr_1fr]">
         <div>
           <h2 id="built-by-suede" className="mono-label text-[color:var(--color-bone)]">
-            BUILT BY SUEDE IN WEST PALM BEACH, FLORIDA
+            Built by Suede (Suede AI) in West Palm Beach, Florida
           </h2>
           <p className="mt-3 max-w-[720px] text-[color:var(--color-bone)] leading-relaxed">
             Suede DNA is designed, engineered, and maintained by{' '}

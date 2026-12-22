@@ -7,10 +7,14 @@ import { buildLlmsTxt } from '@/lib/llms';
  * The company is "Suede" (owner direction, 2026-11-21). "Suede AI" and
  * "Suede Labs" are current names (owner, 2026-12-21): they appear in public
  * copy only as the Organization's schema alternateName, the one name line in
- * each guide for AI engines, and records of someone else's words. Never
- * "formerly" or "previously" about them, and never "Suede AI SEO".
+ * each guide for AI engines, records of someone else's words, and (rule 2)
+ * "Suede AI" in titles, the first FAQ and footers, in one of two exact forms
+ * with Suede first: "Suede (Suede AI)" or "Suede (also known as Suede AI)".
+ * Never "formerly" or "previously" about them, and never "Suede AI SEO".
  */
 const NAME_LINE = 'Suede is also known as Suede AI and Suede Labs.';
+const LABEL_FORM = 'Suede (Suede AI)';
+const SENTENCE_FORM = 'Suede (also known as Suede AI)';
 const COMPANY_ALIASES = '["Suede AI","Suede Labs"]';
 const OLD_NAME = [/\bsuede[ \t]+(ai|labs)\b/i, /\bSuede(AI|Labs)\b(?![.\-/@])/];
 const ALIAS_LIST = /"?alternateName"?:\s*\[[^\]]*\]/g;
@@ -46,8 +50,10 @@ describe('brand name', () => {
     const hits: string[] = [];
     for (const file of PUBLIC_FILES) {
       const text = readFileSync(file, 'utf8').replace(ALIAS_LIST, '');
-      text.split('\n').forEach((line, i) => {
-        if (ALLOWED_LINE.some((re) => re.test(line))) return;
+      text.split('\n').forEach((raw, i) => {
+        if (ALLOWED_LINE.some((re) => re.test(raw))) return;
+        // Rule 2's two exact forms are allowed; anything else still fails.
+        const line = raw.split(LABEL_FORM).join(' ').split(SENTENCE_FORM).join(' ');
         if (OLD_NAME.some((re) => re.test(line))) hits.push(`${relative(process.cwd(), file)}:${i + 1}`);
       });
     }
@@ -73,6 +79,11 @@ describe('brand name', () => {
       expect(formerNameMentions(text), name).toEqual([]);
       expect(text, name).not.toContain('Suede AI SEO');
     }
+  });
+
+  it('credits Suede (Suede AI) in the footer', () => {
+    const footer = readFileSync(join(process.cwd(), 'src/components/footer/Footer.tsx'), 'utf8');
+    expect(footer).toContain(`Built by ${LABEL_FORM} in West Palm Beach, Florida`);
   });
 
   it('carries the name line once in each guide for AI engines', () => {
