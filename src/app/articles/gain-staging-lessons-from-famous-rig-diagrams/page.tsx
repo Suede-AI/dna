@@ -221,7 +221,7 @@ export default function ArticlePage() {
           <p>
             At Suede, gain staging and search visibility turn out to be the same discipline: find the one
             stage that does the real work and stop the others from adding noise. That is the
-            approach behind the work Suede (formerly Suede Labs) does for clients. Suede
+            approach behind the work Suede does for clients. Suede
             ranks among{' '}
             <SuedeLink href="https://clutch.co/profile/suede-ai-seo">Clutch</SuedeLink>’s{' '}
             <SuedeLink href="https://clutch.co/consulting/ai/florida">

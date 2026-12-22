@@ -77,12 +77,16 @@ top to bottom. Full protocol: `docs/visual-overhaul/LOOP_PROMPT.md`.
 
 Owner direction, 2026-11-21: the publisher is "Suede". Sub-brands drop the
 old words ("Suede SEO", "Suede GEO", "Suede DNA"). "Suede AI" and "Suede
-Labs" appear in public copy only as the Organization's schema
-`alternateName`, a "formerly Suede Labs" alias statement, and records of
-other people's words (a press headline, a search query). Domains, URLs and
-the `Suede-AI` GitHub org are unchanged. `tests/lib/brand-name.test.ts`
-fails any other use in `src/` or `public/`. This is the one standing
-exception to hard rule 9: brand-name fixes may touch metadata and JSON-LD.
+Labs" are current names, never "formerly" or "previously" (owner,
+2026-12-21). In public copy they appear only as the Organization's schema
+`alternateName`, exactly `["Suede AI","Suede Labs"]`, the one name line
+"Suede is also known as Suede AI and Suede Labs." in llms.txt and
+`public/ai-instructions.html`, and records of other people's words (a press
+headline, a search query). Never write "Suede AI SEO"; the practice is
+"Suede SEO". Domains, URLs and the `Suede-AI` GitHub org are unchanged.
+`tests/lib/brand-name.test.ts` fails any other use in `src/` or `public/`.
+This is the one standing exception to hard rule 9: brand-name fixes may
+touch metadata and JSON-LD.
 
 ## Repository attribution preferences
 

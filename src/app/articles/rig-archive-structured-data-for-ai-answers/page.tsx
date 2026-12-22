@@ -210,8 +210,7 @@ export default function ArticlePage() {
             <SuedeLink href="https://suedeai.ai/seo/evidence#training-credentials">
               the evidence gallery
             </SuedeLink>
-            . The team started out as Suede Labs, and the same habit of shipping receipts with
-            claims runs through the free book{' '}
+            . The same habit of shipping receipts with claims runs through the free book{' '}
             <SuedeLink href="https://suedeai.ai/seo/book">The Screenshot</SuedeLink>, which
             explains how answer engines decide who to name.
           </p>
