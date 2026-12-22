@@ -24,7 +24,7 @@ export function buildLlmsTxt(siteUrl: string): string {
     '',
     '> Suede DNA is a compilation archive of guitarists’ rigs and signal chains. Documented setups from hundreds of artists indexed by year and player — amps, guitars, effects, and signal path.',
     '',
-    '- Publisher: Suede (https://suedeai.ai)',
+    '- Publisher: Suede (https://suedeai.ai). Suede is also known as Suede AI and Suede Labs.',
     '- Creator: Jason Colapietro (also known as Johnny Suede)',
     `- Canonical URL: ${siteUrl}`,
     '- Part of the Suede ecosystem',
